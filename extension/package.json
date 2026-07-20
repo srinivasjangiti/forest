@@ -1,0 +1,35 @@
+{
+  "name": "forest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Forest is a browser companion that quietly helps you understand the hidden side of AI.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/build-background.mjs && node scripts/copy-manifest.mjs",
+    "build:content": "vite build",
+    "build:background": "node scripts/build-background.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "echo 'E2E tests are deferred to M2 (manual verification for M1; see README).' && exit 0",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'linting not configured yet'",
+    "package": "npm run build && npm run test",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^20.11.0",
+    "esbuild": "^0.28.1",
+    "jsdom": "^29.1.1",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.0",
+    "vitest": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

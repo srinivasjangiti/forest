@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forest.green/schema/v0.1.0.schema.json",
+  "title": "Forest Research Database v0.1.0",
+  "description": "Versioned, immutable, publicly published knowledge base about AI systems. Each record carries confidence, sources, assumptions, known unknowns, regional considerations, editorial notes, and a change history. A dataset is a single JSON file validated against this schema.",
+  "type": "object",
+  "required": [
+    "version",
+    "methodology_version",
+    "released",
+    "providers",
+    "models",
+    "hardware",
+    "regions",
+    "coefficients"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Dataset version in the form YYYY.MM.DD-X.Y.Z. Immutable once published.",
+      "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}-[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "examples": ["2026.07.20-0.1.0"]
+    },
+    "methodology_version": {
+      "type": "string",
+      "description": "Version of the methodology document this dataset conforms to. Bumps only on substantive methodology change.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "released": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 release date."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Plain-language description of this dataset version. What it covers, what it doesn't, what's new."
+    },
+    "providers": {
+      "type": "array",
+      "description": "Provider records.",
+      "items": { "$ref": "#/$defs/provider" }
+    },
+    "models": {
+      "type": "array",
+      "description": "Model records.",
+      "items": { "$ref": "#/$defs/model" }
+    },
+    "hardware": {
+      "type": "array",
+      "description": "Hardware records.",
+      "items": { "$ref": "#/$defs/hardware" }
+    },
+    "regions": {
+      "type": "array",
+      "description": "Region records.",
+      "items": { "$ref": "#/$defs/region" }
+    },
+    "coefficients": {
+      "type": "array",
+      "description": "Estimation coefficient records, indexed by (model, hardware, request_size_class).",
+      "items": { "$ref": "#/$defs/coefficient" }
+    }
+  },
+  "$defs": {
+    "confidence_tier": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "unknown"],
+      "description": "Confidence in a record. Composed from the weakest link in the underlying evidence."
+    },
+    "derivation_method": {
+      "type": "string",
+      "enum": ["measured", "derived", "inferred"],
+      "description": "How a value was obtained. measured = direct provider or third-party measurement. derived = calculated from other values. inferred = estimated from related data with stated assumptions."
+    },
+    "citation": {
+      "type": "object",
+      "required": ["source", "url", "publication_date", "retrieval_date"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Citation in a human-readable form. Paper title, report name, blog post title, etc."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Canonical URL. DOI preferred where available."
+        },
+        "publication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "retrieval_date": {
+          "type": "string",
+          "format": "date",
+          "description": "When the citation was retrieved for this database."
+        },
+        "snippet": {
+          "type": "string",
+          "description": "The actual sentence, paragraph, or table cell the value came from. So a reader can verify."
+        },
+        "confidence": { "$ref": "#/$defs/confidence_tier" },
+        "caveats": {
+          "type": "string",
+          "description": "e.g., 'disclosed in marketing material, not independently verified'."
+        }
+      }
+    },
+    "editorial_history_entry": {
+      "type": "object",
+      "required": ["date", "editor", "change_type", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "editor": {
+          "type": "string",
+          "description": "Who made the change. Initials, name, or handle."
+        },
+        "change_type": {
+          "type": "string",
+          "enum": ["created", "updated", "corrected", "disputed", "deprecated"]
+        },
+        "summary": {
+          "type": "string",
+          "description": "What changed in plain language."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why the change was made. New source, error correction, methodology change, etc."
+        }
+      }
+    },
+    "base_record": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "summary",
+        "confidence",
+        "sources",
+        "last_reviewed",
+        "last_updated",
+        "methodology_version",
+        "editorial_history"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable identifier. Lowercase, hyphenated."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Record kind. Must match the array the record lives in."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Plain-language description, one paragraph."
+        },
+        "confidence": { "$ref": "#/$defs/confidence_tier" },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/citation" }
+        },
+        "last_reviewed": { "type": "string", "format": "date" },
+        "last_updated": { "type": "string", "format": "date" },
+        "assumptions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Explicit list of assumptions made in this record."
+        },
+        "known_unknowns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Explicit list of what we don't know. Honesty over completeness."
+        },
+        "regional_considerations": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Things that vary by region and may need per-region records."
+        },
+        "methodology_version": {
+          "type": "string",
+          "description": "Methodology version this record conforms to."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free-form editorial notes: disagreements, debates, context."
+        },
+        "future_improvements": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "What we'd want to add with more research or better data."
+        },
+        "editorial_history": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/editorial_history_entry" }
+        }
+      }
+    },
+    "provider": {
+      "allOf": [
+        { "$ref": "#/$defs/base_record" },
+        {
+          "type": "object",
+          "required": ["kind", "name", "inference_regions"],
+          "properties": {
+            "kind": { "const": "provider" },
+            "name": {
+              "type": "string",
+              "description": "Display name (e.g., 'OpenAI')."
+            },
+            "slug": {
+              "type": "string",
+              "description": "Stable slug used in code (e.g., 'openai')."
+            },
+            "inference_regions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Known inference regions for this provider's compute. Region slugs must match region records."
+            },
+            "infrastructure": {
+              "type": "string",
+              "description": "Known inference infrastructure (e.g., 'H100 clusters, A100 fallback'). Confidence in this field is part of the overall record confidence."
+            },
+            "sustainability_commitments": {
+              "type": "string",
+              "description": "Public sustainability commitments. Recorded as claims, not facts. Confidence in this field is part of the overall record confidence."
+            },
+            "audit_history": {
+              "type": "string",
+              "description": "Any third-party audits. Auditor, date, scope. Empty if none."
+            }
+          }
+        }
+      ]
+    },
+    "model": {
+      "allOf": [
+        { "$ref": "#/$defs/base_record" },
+        {
+          "type": "object",
+          "required": ["kind", "name", "slug", "provider_slug", "model_class", "architecture_family", "release_date"],
+          "properties": {
+            "kind": { "const": "model" },
+            "name": {
+              "type": "string",
+              "description": "Display name (e.g., 'GPT-4o')."
+            },
+            "slug": {
+              "type": "string",
+              "description": "Stable slug (e.g., 'gpt-4o')."
+            },
+            "provider_slug": {
+              "type": "string",
+              "description": "Slug of the provider record that owns this model."
+            },
+            "model_class": {
+              "type": "string",
+              "enum": ["small", "medium", "large", "reasoning", "multimodal-specialized"]
+            },
+            "architecture_family": {
+              "type": "string",
+              "enum": ["transformer", "moe", "hybrid", "ssm", "unknown"]
+            },
+            "total_parameters": {
+              "type": "string",
+              "description": "Total parameter count as a string (e.g., '~200B', '~1.8T', 'unknown'). Parameters as strings to allow 'unknown' without nullability tricks."
+            },
+            "active_parameters_per_token": {
+              "type": "string",
+              "description": "Active parameters per token (e.g., '~22B' for MoE). 'unknown' where not disclosed."
+            },
+            "context_window_tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Context window size in tokens. 0 if unknown."
+            },
+            "modalities": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text_input": { "type": "boolean" },
+                "image_input": { "type": "boolean" },
+                "audio_input": { "type": "boolean" },
+                "video_input": { "type": "boolean" },
+                "text_output": { "type": "boolean" },
+                "image_output": { "type": "boolean" },
+                "audio_output": { "type": "boolean" }
+              }
+            },
+            "reasoning_mode_available": {
+              "type": "boolean",
+              "description": "Whether this model supports a reasoning / extended thinking mode (which substantially changes the cost profile)."
+            },
+            "release_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "deprecation_status": {
+              "type": "string",
+              "enum": ["active", "legacy", "deprecated", "preview"],
+              "description": "Lifecycle status. Default 'active' for new models."
+            },
+            "detection_signals": {
+              "type": "object",
+              "description": "Strings/patterns the collector uses to identify this model. Versioned with the dataset.",
+              "additionalProperties": false,
+              "properties": {
+                "ui_selectors": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "DOM strings the model picker might display (e.g., 'GPT-4o', '4o', 'gpt-4o')."
+                },
+                "api_model_ids": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Model IDs the API uses (e.g., 'gpt-4o-2024-08-06')."
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "hardware": {
+      "allOf": [
+        { "$ref": "#/$defs/base_record" },
+        {
+          "type": "object",
+          "required": ["kind", "name", "slug", "vendor", "generation", "tdp_watts"],
+          "properties": {
+            "kind": { "const": "hardware" },
+            "name": { "type": "string" },
+            "slug": { "type": "string" },
+            "vendor": { "type": "string" },
+            "generation": { "type": "string" },
+            "tdp_watts": { "type": "number", "minimum": 0 },
+            "idle_power_watts": { "type": "number", "minimum": 0 },
+            "memory_bandwidth_gbps": { "type": "number", "minimum": 0 },
+            "memory_capacity_gb": { "type": "number", "minimum": 0 },
+            "throughput_tokens_per_sec": {
+              "type": "object",
+              "description": "Tokens/sec at typical batch sizes. Empty object if unknown.",
+              "additionalProperties": { "type": "number", "minimum": 0 }
+            },
+            "utilization_typical_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Typical inference utilization, not peak. 0 if unknown."
+            },
+            "embodied_carbon_kg_co2e_per_unit": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Manufacturing embodied carbon per accelerator unit."
+            },
+            "embodied_water_l_per_unit": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Manufacturing embodied water per accelerator unit."
+            }
+          }
+        }
+      ]
+    },
+    "region": {
+      "allOf": [
+        { "$ref": "#/$defs/base_record" },
+        {
+          "type": "object",
+          "required": ["kind", "name", "slug", "country_code", "grid_carbon_intensity_g_co2_per_kwh"],
+          "properties": {
+            "kind": { "const": "region" },
+            "name": { "type": "string" },
+            "slug": { "type": "string" },
+            "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$",
+              "description": "ISO 3166-1 alpha-2 country code."
+            },
+            "grid_carbon_intensity_g_co2_per_kwh": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Average grid carbon intensity in g CO2 per kWh."
+            },
+            "renewable_share_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "water_stress_index": {
+              "type": "string",
+              "enum": ["low", "low-medium", "medium", "medium-high", "high", "extremely-high", "unknown"],
+              "description": "WRI Aqueduct water stress category. 'unknown' if not assessed."
+            },
+            "default_pue": {
+              "type": "number",
+              "minimum": 1.0,
+              "description": "Default PUE assumption when provider PUE is not disclosed."
+            },
+            "default_wue_l_per_kwh": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Default WUE assumption in liters per kWh."
+            }
+          }
+        }
+      ]
+    },
+    "coefficient": {
+      "allOf": [
+        { "$ref": "#/$defs/base_record" },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "model_slug",
+            "hardware_slug",
+            "request_size_class",
+            "energy_per_input_token_wh",
+            "energy_per_output_token_wh",
+            "derivation_method"
+          ],
+          "properties": {
+            "kind": { "const": "coefficient" },
+            "model_slug": { "type": "string" },
+            "hardware_slug": { "type": "string" },
+            "request_size_class": {
+              "type": "string",
+              "enum": ["small", "medium", "large"],
+              "description": "Request size class. small = <500 tokens, medium = 500-4000, large = >4000."
+            },
+            "batching_assumed": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Assumed batch size for this coefficient. Default 1 for browser-observed single-user traffic."
+            },
+            "energy_per_input_token_wh": {
+              "type": "object",
+              "required": ["low", "central", "high"],
+              "additionalProperties": false,
+              "properties": {
+                "low": { "type": "number", "minimum": 0 },
+                "central": { "type": "number", "minimum": 0 },
+                "high": { "type": "number", "minimum": 0 }
+              }
+            },
+            "energy_per_output_token_wh": {
+              "type": "object",
+              "required": ["low", "central", "high"],
+              "additionalProperties": false,
+              "properties": {
+                "low": { "type": "number", "minimum": 0 },
+                "central": { "type": "number", "minimum": 0 },
+                "high": { "type": "number", "minimum": 0 }
+              }
+            },
+            "water_per_token_l": {
+              "type": "object",
+              "description": "Conditional on cooling type. Empty if cooling type is unknown.",
+              "additionalProperties": false,
+              "properties": {
+                "air_cooled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "low": { "type": "number", "minimum": 0 },
+                    "central": { "type": "number", "minimum": 0 },
+                    "high": { "type": "number", "minimum": 0 }
+                  }
+                },
+                "water_cooled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "low": { "type": "number", "minimum": 0 },
+                    "central": { "type": "number", "minimum": 0 },
+                    "high": { "type": "number", "minimum": 0 }
+                  }
+                }
+              }
+            },
+            "derivation_method": { "$ref": "#/$defs/derivation_method" },
+            "sensitivity": {
+              "type": "string",
+              "description": "Which input changes the result the most. Useful for prioritizing future research."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

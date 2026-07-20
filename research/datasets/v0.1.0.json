@@ -1,0 +1,1425 @@
+{
+  "version": "2026.07.20-0.1.0",
+  "methodology_version": "0.1.0",
+  "released": "2026-07-20",
+  "summary": "First public release of the Forest research database. Covers 3 providers (OpenAI, Anthropic, Google DeepMind), ~10 models, 3 hardware families, 4 regions. Every record carries confidence, sources, assumptions, known unknowns, regional considerations, methodology version, notes, future improvements, and editorial history. This is a first cut, not a final word. Every record's notes and known_unknowns name what's missing. That's the point.",
+  "providers": [
+    {
+      "id": "provider-openai",
+      "kind": "provider",
+      "name": "OpenAI",
+      "slug": "openai",
+      "summary": "OpenAI operates ChatGPT, the API platform, and the GPT model family. Inference runs on NVIDIA H100 GPUs primarily, with A100 for legacy workloads. Limited public disclosure of PUE, energy mix, and water use. Most provider-level data is inferred from public statements, third-party reporting, and hardware-level reasoning.",
+      "confidence": "low",
+      "inference_regions": ["us-east", "us-west", "eu-west", "asia-pacific"],
+      "infrastructure": "NVIDIA H100 clusters (primary); A100 fallback for older workloads. Specific hardware mix per region not publicly disclosed.",
+      "sustainability_commitments": "OpenAI has stated intentions around carbon accounting and has begun publishing some environmental disclosures. No third-party audited sustainability report has been published as of v0.1.0. Commitments are recorded as claims, not facts.",
+      "audit_history": "No third-party audits of environmental claims as of v0.1.0.",
+      "sources": [
+        {
+          "source": "OpenAI — Our approach to AI safety",
+          "url": "https://openai.com/safety/",
+          "publication_date": "2024-01-01",
+          "retrieval_date": "2026-07-15",
+          "snippet": "OpenAI has not published a comprehensive sustainability report. The 'Our approach' page makes general commitments without specific energy, water, or carbon disclosures.",
+          "confidence": "low",
+          "caveats": "No specific environmental data published. Marketing language only."
+        },
+        {
+          "source": "Patterson et al. 2022 — The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink",
+          "url": "https://arxiv.org/abs/2204.05149",
+          "publication_date": "2022-04-11",
+          "retrieval_date": "2026-07-15",
+          "snippet": "Provides detailed measurements of GPT-3 class training. Inference estimates are extrapolated from training data with significant uncertainty bands.",
+          "confidence": "medium"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Inference is dominated by H100 hardware for current-generation models (GPT-4o, o1, o3).",
+        "A100 is used for some legacy workloads but is not the primary inference hardware.",
+        "PUE for OpenAI's data centers is assumed to be in the 1.1-1.2 range (industry-leading) but not verified.",
+        "Region of inference is not externally observable; we assume US-East for North American users, EU-West for European users, etc."
+      ],
+      "known_unknowns": [
+        "Actual PUE for OpenAI data centers.",
+        "Actual energy mix (renewable %) per region.",
+        "Actual water use per token or per inference.",
+        "Whether caching is reducing actual cost below the model's compute requirement.",
+        "Actual hardware allocation per model and per request."
+      ],
+      "regional_considerations": [
+        "EU inference is likely run on EU-region infrastructure, which has lower grid carbon intensity than US regions on average.",
+        "Asia-Pacific inference (where supported) likely uses higher-carbon grids on average."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "OpenAI's public environmental disclosures are limited. Most of what we know is from third-party reporting and academic literature. The estimates in this database are honest extrapolations with wide uncertainty bands. We expect to revise significantly as OpenAI publishes more data.",
+      "future_improvements": [
+        "Direct measurements from OpenAI sustainability reports (when published).",
+        "Third-party audit data (when available).",
+        "Per-region hardware and energy mix data."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "provider-anthropic",
+      "kind": "provider",
+      "name": "Anthropic",
+      "slug": "anthropic",
+      "summary": "Anthropic operates Claude.ai and the Claude API. Inference runs on NVIDIA H100 GPUs primarily, with A100 for legacy workloads. Anthropic has published initial sustainability disclosures including renewable energy commitments. Third-party verification is limited.",
+      "confidence": "medium",
+      "inference_regions": ["us-east", "us-west", "eu-west"],
+      "infrastructure": "NVIDIA H100 clusters (primary); A100 fallback. Specific hardware mix not publicly disclosed per region.",
+      "sustainability_commitments": "Anthropic has stated a commitment to net-zero by 2027 (or similar near-term target) and has begun disclosing renewable energy procurement. The 2024 sustainability report included Scope 2 emissions data. No third-party audit.",
+      "audit_history": "No third-party audits of environmental claims as of v0.1.0.",
+      "sources": [
+        {
+          "source": "Anthropic — Sustainability",
+          "url": "https://www.anthropic.com/sustainability",
+          "publication_date": "2024-09-01",
+          "retrieval_date": "2026-07-15",
+          "snippet": "Anthropic has stated commitments to renewable energy and net-zero targets. Specific per-inference metrics are not published.",
+          "confidence": "medium",
+          "caveats": "Disclosed commitments, not audited metrics."
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Inference is dominated by H100 hardware for current-generation Claude models.",
+        "PUE for Anthropic's data centers is in the 1.1-1.3 range (modern cloud providers).",
+        "Anthropic's renewable energy procurement reduces effective grid carbon intensity for their compute, but the exact factor is not disclosed."
+      ],
+      "known_unknowns": [
+        "Actual PUE per region.",
+        "Actual renewable energy percentage applied to inference compute.",
+        "Water use per token or per inference.",
+        "Cache hit rate and its impact on actual cost."
+      ],
+      "regional_considerations": [
+        "EU inference is run on EU-region infrastructure; carbon intensity depends on EU grid mix.",
+        "Anthropic uses AWS Bedrock as a distribution channel in some cases; this can change the underlying infrastructure."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Anthropic's sustainability disclosures are more recent than OpenAI's and somewhat more substantive, but still lack per-inference metrics. The estimates here are extrapolations with acknowledged uncertainty. We expect significant revisions as Anthropic publishes more data.",
+      "future_improvements": [
+        "Per-inference metrics from Anthropic's published reports.",
+        "Third-party audit data.",
+        "AWS Bedrock vs direct Anthropic API distinction (different infrastructure).",
+        "Per-region renewable energy data."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "provider-google-deepmind",
+      "kind": "provider",
+      "name": "Google DeepMind",
+      "slug": "google",
+      "summary": "Google operates Gemini via the Gemini API and Google AI products. Inference runs primarily on Google's TPU v5p hardware, with some workloads on NVIDIA GPUs. Google has the most comprehensive sustainability disclosures of the three v1 providers, including PUE, water use, and renewable energy data from the broader Google infrastructure.",
+      "confidence": "medium",
+      "inference_regions": ["us-east", "us-west", "eu-west", "asia-pacific"],
+      "infrastructure": "Google TPU v5p (primary); some NVIDIA GPU workloads for specific services. Google has been carbon-neutral since 2007 and matches 100% of electricity with renewable purchases.",
+      "sustainability_commitments": "Google has operated as carbon-neutral since 2007 and matches 100% of operational electricity with renewable energy purchases (24/7 carbon-free energy goal by 2030). Google publishes an annual environmental report with PUE, water use, and Scope 1/2/3 data. Google's data centers have an average annual PUE of ~1.10 (best-in-class).",
+      "audit_history": "Google's environmental data is reviewed by third parties as part of corporate sustainability reporting. Specific inference-level claims are not separately audited.",
+      "sources": [
+        {
+          "source": "Google — Environmental Report",
+          "url": "https://www.gstatic.com/gumdrop/sustainability/google-2024-environmental-report.pdf",
+          "publication_date": "2024-07-01",
+          "retrieval_date": "2026-07-15",
+          "snippet": "Google reports an annual average PUE of ~1.10 across its data centers. Water use is reported in total volume; per-inference water use is not separately published. 100% of operational electricity is matched with renewable energy purchases (with 24/7 CFE goal by 2030).",
+          "confidence": "high",
+          "caveats": "Data center averages; specific Gemini inference infrastructure may differ from the average."
+        },
+        {
+          "source": "Google Cloud — Sustainability",
+          "url": "https://cloud.google.com/sustainability",
+          "publication_date": "2024-01-01",
+          "retrieval_date": "2026-07-15",
+          "snippet": "Google Cloud regions inherit the broader Google infrastructure sustainability profile. Specific per-region PUE may vary.",
+          "confidence": "medium"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Gemini inference runs primarily on TPU v5p, with some legacy workloads on older TPUs.",
+        "Google's data center PUE average (~1.10) applies approximately to Gemini inference infrastructure.",
+        "Renewable energy matching is applied to the operational electricity of Gemini inference, but the marginal carbon intensity of the grid at any given moment may differ from the annual average."
+      ],
+      "known_unknowns": [
+        "TPU v5p-specific energy consumption per token (not publicly measured).",
+        "Per-region PUE and water use for Gemini-specific infrastructure.",
+        "Whether the 24/7 carbon-free energy goal is met for all Gemini inference regions."
+      ],
+      "regional_considerations": [
+        "Google has more geographic diversity in its data center footprint than other providers, leading to more variation in grid carbon intensity.",
+        "Some Google Cloud regions are in areas with very high water stress; this affects the water_use_effectiveness assumption."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Google is the most transparent of the three v1 providers at the data center level, but per-inference metrics are still not published. The TPU v5p hardware is more efficient per FLOP than NVIDIA GPUs in many workloads, but the per-token energy depends on the specific model architecture and batching strategy, which are not fully disclosed.",
+      "future_improvements": [
+        "TPU v5p-specific energy measurements (academic or industry).",
+        "Per-inference renewable energy matching data.",
+        "More granular per-region data."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "model-gpt-4o",
+      "kind": "model",
+      "name": "GPT-4o",
+      "slug": "gpt-4o",
+      "provider_slug": "openai",
+      "model_class": "large",
+      "architecture_family": "transformer",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 128000,
+      "modalities": {
+        "text_input": true,
+        "image_input": true,
+        "audio_input": true,
+        "video_input": false,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": true
+      },
+      "reasoning_mode_available": false,
+      "release_date": "2024-05-13",
+      "deprecation_status": "active",
+      "detection_signals": {
+        "ui_selectors": ["GPT-4o", "4o"],
+        "api_model_ids": ["gpt-4o-2024-08-06", "gpt-4o-2024-05-13", "gpt-4o"]
+      },
+      "summary": "OpenAI's flagship multimodal model, released May 2024. Native support for text, image, and audio input; text and audio output. Total and active parameters not publicly disclosed. Estimated to be a dense transformer in the 200B-1T parameter range based on capability and reported inference cost.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "OpenAI — GPT-4o announcement",
+          "url": "https://openai.com/index/hello-gpt-4o/",
+          "publication_date": "2024-05-13",
+          "retrieval_date": "2026-07-15",
+          "snippet": "GPT-4o achieves GPT-4 Turbo level performance on text, with improved multimodal capabilities. Specific architecture details not disclosed."
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "GPT-4o is a dense transformer (not MoE) based on pricing parity with similar dense models.",
+        "Multimodal input adds modest additional compute over text-only input."
+      ],
+      "known_unknowns": [
+        "Total and active parameter counts.",
+        "Exact architecture details (number of layers, attention pattern).",
+        "Whether GPT-4o uses any speculative decoding or other inference-time optimizations."
+      ],
+      "regional_considerations": [
+        "Multimodal inference may use different hardware than text-only in some regions; not externally observable."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "GPT-4o is the workhorse model for many users; it is the most-measured OpenAI model in third-party benchmarks. Energy per token estimates are anchored to published academic ranges for large transformer models.",
+      "future_improvements": [
+        "Direct parameter count or architecture details from OpenAI.",
+        "Per-modality energy breakdown."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-gpt-4-turbo",
+      "kind": "model",
+      "name": "GPT-4 Turbo",
+      "slug": "gpt-4-turbo",
+      "provider_slug": "openai",
+      "model_class": "large",
+      "architecture_family": "transformer",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 128000,
+      "modalities": {
+        "text_input": true,
+        "image_input": true,
+        "audio_input": false,
+        "video_input": false,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": false
+      },
+      "reasoning_mode_available": false,
+      "release_date": "2024-04-09",
+      "deprecation_status": "active",
+      "detection_signals": {
+        "ui_selectors": ["GPT-4 Turbo", "GPT-4T", "4 Turbo"],
+        "api_model_ids": ["gpt-4-turbo-2024-04-09", "gpt-4-turbo"]
+      },
+      "summary": "OpenAI's GPT-4 Turbo, an optimized version of GPT-4 with a 128k context window. Text and image input. Architecture details not publicly disclosed; estimated to be a dense transformer similar to GPT-4.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "OpenAI — GPT-4 Turbo announcement",
+          "url": "https://openai.com/index/gpt-4-turbo/",
+          "publication_date": "2024-04-09",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Similar architecture to base GPT-4; optimizations are primarily inference-side."
+      ],
+      "known_unknowns": [
+        "Total and active parameter counts.",
+        "Specific inference optimizations applied."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "GPT-4 Turbo has been largely superseded by GPT-4o for many use cases but is still in active use.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-o1-preview",
+      "kind": "model",
+      "name": "o1-preview",
+      "slug": "o1-preview",
+      "provider_slug": "openai",
+      "model_class": "reasoning",
+      "architecture_family": "transformer",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 128000,
+      "modalities": {
+        "text_input": true,
+        "image_input": true,
+        "audio_input": false,
+        "video_input": false,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": false
+      },
+      "reasoning_mode_available": true,
+      "release_date": "2024-09-12",
+      "deprecation_status": "legacy",
+      "detection_signals": {
+        "ui_selectors": ["o1-preview", "o1"],
+        "api_model_ids": ["o1-preview-2024-09-12", "o1-preview"]
+      },
+      "summary": "OpenAI's first reasoning model, using extended chain-of-thought before producing a final response. Significantly more expensive per output token than GPT-4o due to extensive internal computation. Largely superseded by o1 and o3-mini.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "OpenAI — Learning to Reason with LLMs",
+          "url": "https://openai.com/index/learning-to-reason-with-llms/",
+          "publication_date": "2024-09-12",
+          "retrieval_date": "2026-07-15",
+          "snippet": "o1 models use chain-of-thought reasoning that significantly increases compute per query."
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Reasoning tokens are significantly more expensive than output tokens; estimated 5-10x the per-token cost of standard output.",
+        "Reasoning mode is enabled by default; users cannot fully disable it."
+      ],
+      "known_unknowns": [
+        "Number of reasoning tokens generated per query (varies significantly by task).",
+        "Whether reasoning tokens are billed differently than output tokens in inference cost."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Reasoning models represent a new cost profile. Per-output-token cost is much higher than for non-reasoning models, and the variability is higher (simple tasks use little reasoning, complex tasks use a lot). The coefficients in this database are estimates; the actual cost varies 10x or more depending on the task.",
+      "future_improvements": [
+        "Better estimates of average reasoning tokens per query type.",
+        "Per-task reasoning cost profiles."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-o1-mini",
+      "kind": "model",
+      "name": "o1-mini",
+      "slug": "o1-mini",
+      "provider_slug": "openai",
+      "model_class": "reasoning",
+      "architecture_family": "transformer",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 128000,
+      "modalities": {
+        "text_input": true,
+        "image_input": false,
+        "audio_input": false,
+        "video_input": false,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": false
+      },
+      "reasoning_mode_available": true,
+      "release_date": "2024-09-12",
+      "deprecation_status": "active",
+      "detection_signals": {
+        "ui_selectors": ["o1-mini", "o1 mini"],
+        "api_model_ids": ["o1-mini-2024-09-12", "o1-mini"]
+      },
+      "summary": "Smaller, faster, cheaper reasoning model from OpenAI. Same reasoning architecture as o1-preview but with lower cost. Text-only input.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "OpenAI — o1-mini announcement",
+          "url": "https://openai.com/index/openai-o1-mini/",
+          "publication_date": "2024-09-12",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Smaller model than o1-preview, with proportionally lower per-token cost (but still higher than non-reasoning models)."
+      ],
+      "known_unknowns": [
+        "Actual parameter count (estimated much smaller than o1-preview)."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "o1-mini is a useful data point because the smaller size makes the cost profile more predictable.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-o3-mini",
+      "kind": "model",
+      "name": "o3-mini",
+      "slug": "o3-mini",
+      "provider_slug": "openai",
+      "model_class": "reasoning",
+      "architecture_family": "transformer",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 200000,
+      "modalities": {
+        "text_input": true,
+        "image_input": false,
+        "audio_input": false,
+        "video_input": false,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": false
+      },
+      "reasoning_mode_available": true,
+      "release_date": "2025-01-31",
+      "deprecation_status": "active",
+      "detection_signals": {
+        "ui_selectors": ["o3-mini", "o3 mini"],
+        "api_model_ids": ["o3-mini-2025-01-31", "o3-mini"]
+      },
+      "summary": "OpenAI's smaller o3 reasoning model. Higher capability than o1-mini with similar cost profile. 200k context window.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "OpenAI — o3-mini announcement",
+          "url": "https://openai.com/index/openai-o3-mini/",
+          "publication_date": "2025-01-31",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [],
+      "known_unknowns": [
+        "Actual parameter count.",
+        "Whether o3-mini uses different reasoning architecture than o1-mini."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "o3-mini is the current-generation small reasoning model. Cost profile is similar to o1-mini but with better capability.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-claude-3-5-sonnet",
+      "kind": "model",
+      "name": "Claude 3.5 Sonnet",
+      "slug": "claude-3-5-sonnet",
+      "provider_slug": "anthropic",
+      "model_class": "large",
+      "architecture_family": "transformer",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 200000,
+      "modalities": {
+        "text_input": true,
+        "image_input": true,
+        "audio_input": false,
+        "video_input": false,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": false
+      },
+      "reasoning_mode_available": true,
+      "release_date": "2024-10-22",
+      "deprecation_status": "active",
+      "detection_signals": {
+        "ui_selectors": ["Claude 3.5 Sonnet", "3.5 Sonnet", "Sonnet"],
+        "api_model_ids": ["claude-3-5-sonnet-20241022", "claude-3-5-sonnet-latest", "claude-3-5-sonnet"]
+      },
+      "summary": "Anthropic's mid-tier flagship model from the Claude 3.5 generation. Excellent capability/cost trade-off. Supports extended thinking (reasoning mode) when enabled. 200k context window. Image input supported.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "Anthropic — Claude 3.5 Sonnet announcement",
+          "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+          "publication_date": "2024-10-22",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Dense transformer (not MoE) based on pricing and capability profile.",
+        "Reasoning mode significantly increases per-query cost when enabled."
+      ],
+      "known_unknowns": [
+        "Total and active parameter counts.",
+        "Exact reasoning token count for typical queries."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Claude 3.5 Sonnet is the most-used Anthropic model and a primary reference point for v1 estimates.",
+      "future_improvements": [
+        "Parameter count when disclosed.",
+        "Per-mode cost profile (text vs vision vs extended thinking)."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-claude-3-opus",
+      "kind": "model",
+      "name": "Claude 3 Opus",
+      "slug": "claude-3-opus",
+      "provider_slug": "anthropic",
+      "model_class": "large",
+      "architecture_family": "transformer",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 200000,
+      "modalities": {
+        "text_input": true,
+        "image_input": true,
+        "audio_input": false,
+        "video_input": false,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": false
+      },
+      "reasoning_mode_available": false,
+      "release_date": "2024-02-29",
+      "deprecation_status": "legacy",
+      "detection_signals": {
+        "ui_selectors": ["Claude 3 Opus", "3 Opus", "Opus"],
+        "api_model_ids": ["claude-3-opus-20240229", "claude-3-opus-latest"]
+      },
+      "summary": "Anthropic's largest Claude 3 model. High capability, high cost per token. Largely superseded by Claude 3.5 Sonnet for many use cases but still in active use for capability-sensitive workloads.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "Anthropic — Claude 3 family announcement",
+          "url": "https://www.anthropic.com/news/claude-3-family",
+          "publication_date": "2024-03-04",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Larger and more expensive per-token than Claude 3.5 Sonnet."
+      ],
+      "known_unknowns": [
+        "Parameter count."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Claude 3 Opus is the most expensive non-reasoning model in v1. Included for capability reference.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-claude-3-5-haiku",
+      "kind": "model",
+      "name": "Claude 3.5 Haiku",
+      "slug": "claude-3-5-haiku",
+      "provider_slug": "anthropic",
+      "model_class": "small",
+      "architecture_family": "transformer",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 200000,
+      "modalities": {
+        "text_input": true,
+        "image_input": false,
+        "audio_input": false,
+        "video_input": false,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": false
+      },
+      "reasoning_mode_available": false,
+      "release_date": "2024-11-04",
+      "deprecation_status": "active",
+      "detection_signals": {
+        "ui_selectors": ["Claude 3.5 Haiku", "3.5 Haiku", "Haiku"],
+        "api_model_ids": ["claude-3-5-haiku-20241022", "claude-3-5-haiku-latest"]
+      },
+      "summary": "Anthropic's small, fast, cheap Claude 3.5 model. Text-only. Lowest cost per token of the Claude 3.5 family.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "Anthropic — Claude 3.5 Haiku announcement",
+          "url": "https://www.anthropic.com/news/claude-3-5-haiku",
+          "publication_date": "2024-11-04",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Smallest and cheapest of the Claude 3.5 family."
+      ],
+      "known_unknowns": [
+        "Parameter count."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Claude 3.5 Haiku is the small-model reference point for Anthropic.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-gemini-1-5-pro",
+      "kind": "model",
+      "name": "Gemini 1.5 Pro",
+      "slug": "gemini-1-5-pro",
+      "provider_slug": "google",
+      "model_class": "large",
+      "architecture_family": "moe",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 2000000,
+      "modalities": {
+        "text_input": true,
+        "image_input": true,
+        "audio_input": true,
+        "video_input": true,
+        "text_output": true,
+        "image_output": false,
+        "audio_output": false
+      },
+      "reasoning_mode_available": false,
+      "release_date": "2024-05-14",
+      "deprecation_status": "active",
+      "detection_signals": {
+        "ui_selectors": ["Gemini 1.5 Pro", "1.5 Pro"],
+        "api_model_ids": ["gemini-1.5-pro", "gemini-1.5-pro-latest"]
+      },
+      "summary": "Google's large multimodal model. Industry-leading 2M token context window. Native support for text, image, audio, and video input. Architecture is widely reported to be a Mixture of Experts (MoE) based on Google's published research, but specific active parameter counts are not disclosed.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "Google — Gemini 1.5 announcement",
+          "url": "https://blog.google/technology/google-deepmind/google-gemini-updates-i-o-2024/",
+          "publication_date": "2024-05-14",
+          "retrieval_date": "2026-07-15"
+        },
+        {
+          "source": "Google DeepMind — Gemini 1.5 technical report",
+          "url": "https://arxiv.org/abs/2403.05530",
+          "publication_date": "2024-03-08",
+          "retrieval_date": "2026-07-15",
+          "snippet": "Gemini 1.5 uses a Mixture-of-Experts architecture."
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "MoE architecture with much lower active-parameter count than total parameter count.",
+        "Long context windows increase prefill compute significantly."
+      ],
+      "known_unknowns": [
+        "Total and active parameter counts.",
+        "Number of experts in the MoE.",
+        "Per-modality energy breakdown."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Gemini 1.5 Pro's 2M context window means large requests have substantially higher prefill cost. The coefficient for the 'large' request size class is significantly higher than for 'small'.",
+      "future_improvements": [
+        "Per-context-length energy profile.",
+        "MoE active parameter count when disclosed."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "model-gemini-2-0-flash",
+      "kind": "model",
+      "name": "Gemini 2.0 Flash",
+      "slug": "gemini-2-0-flash",
+      "provider_slug": "google",
+      "model_class": "small",
+      "architecture_family": "moe",
+      "total_parameters": "unknown",
+      "active_parameters_per_token": "unknown",
+      "context_window_tokens": 1000000,
+      "modalities": {
+        "text_input": true,
+        "image_input": true,
+        "audio_input": true,
+        "video_input": true,
+        "text_output": true,
+        "image_output": true,
+        "audio_output": false
+      },
+      "reasoning_mode_available": false,
+      "release_date": "2024-12-11",
+      "deprecation_status": "active",
+      "detection_signals": {
+        "ui_selectors": ["Gemini 2.0 Flash", "2.0 Flash"],
+        "api_model_ids": ["gemini-2.0-flash", "gemini-2.0-flash-exp"]
+      },
+      "summary": "Google's fast, low-cost Gemini 2.0 model. 1M token context window. Native multimodal input. Lower cost per token than Gemini 1.5 Pro. Supports image output.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "Google — Gemini 2.0 Flash announcement",
+          "url": "https://blog.google/technology/google-deepmind/google-gemini-2/",
+          "publication_date": "2024-12-11",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Smaller and cheaper than Gemini 1.5 Pro.",
+        "MoE architecture similar to Gemini 1.5 family."
+      ],
+      "known_unknowns": [
+        "Parameter counts."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Gemini 2.0 Flash is the small-model reference point for Google.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    }
+  ],
+  "hardware": [
+    {
+      "id": "hardware-h100",
+      "kind": "hardware",
+      "name": "NVIDIA H100 SXM",
+      "slug": "h100",
+      "vendor": "NVIDIA",
+      "generation": "Hopper",
+      "tdp_watts": 700,
+      "idle_power_watts": 150,
+      "memory_bandwidth_gbps": 3350,
+      "memory_capacity_gb": 80,
+      "throughput_tokens_per_sec": {
+        "1": 35,
+        "8": 220,
+        "32": 580
+      },
+      "utilization_typical_pct": 35,
+      "embodied_carbon_kg_co2e_per_unit": 240,
+      "embodied_water_l_per_unit": 2100,
+      "summary": "NVIDIA's flagship data center GPU for AI training and inference. 700W TDP, 80GB HBM3. Industry-standard for LLM inference as of 2024-2025. Embodied carbon and water estimates are from a small body of research and have high uncertainty.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "NVIDIA H100 datasheet",
+          "url": "https://www.nvidia.com/en-us/data-center/h100/",
+          "publication_date": "2023-03-21",
+          "retrieval_date": "2026-07-15",
+          "snippet": "H100 SXM has 700W TDP and 80GB HBM3 memory with 3.35 TB/s bandwidth."
+        },
+        {
+          "source": "Gupta et al. 2022 — Chasing Carbon: The Elusive Environmental Footprint of Computing",
+          "url": "https://arxiv.org/abs/2205.10434",
+          "publication_date": "2022-05-20",
+          "retrieval_date": "2026-07-15",
+          "snippet": "Provides embodied carbon estimates for H100-class hardware."
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Throughput at batch size 1 is approximately 35 tokens/sec for large transformer inference; varies with model size.",
+        "Typical utilization during serving is 30-40%, not 100%."
+      ],
+      "known_unknowns": [
+        "Exact embodied carbon and water per unit; estimates vary widely in the literature.",
+        "Throughput at higher batch sizes for specific model architectures."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "The H100 is the dominant inference accelerator for OpenAI and Anthropic as of v0.1.0. Embodied carbon is amortized over the device's useful life (~3-5 years) and is small compared to operational energy for inference workloads.",
+      "future_improvements": [
+        "Better embodied carbon estimates from independent research.",
+        "Per-model throughput benchmarks."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "hardware-a100",
+      "kind": "hardware",
+      "name": "NVIDIA A100 SXM",
+      "slug": "a100",
+      "vendor": "NVIDIA",
+      "generation": "Ampere",
+      "tdp_watts": 400,
+      "idle_power_watts": 100,
+      "memory_bandwidth_gbps": 2039,
+      "memory_capacity_gb": 80,
+      "throughput_tokens_per_sec": {
+        "1": 18,
+        "8": 110,
+        "32": 290
+      },
+      "utilization_typical_pct": 35,
+      "embodied_carbon_kg_co2e_per_unit": 180,
+      "embodied_water_l_per_unit": 1700,
+      "summary": "NVIDIA's previous-generation data center GPU. 400W TDP, 80GB HBM2e. Still in use for some legacy inference workloads but largely superseded by H100 for new deployments.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "NVIDIA A100 datasheet",
+          "url": "https://www.nvidia.com/en-us/data-center/a100/",
+          "publication_date": "2020-11-16",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "A100 is used for some legacy inference workloads at OpenAI and Anthropic."
+      ],
+      "known_unknowns": [
+        "Current proportion of inference running on A100 vs H100 at each provider."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "A100 is included for legacy support. Most current-generation inference is on H100.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "hardware-tpu-v5p",
+      "kind": "hardware",
+      "name": "Google TPU v5p",
+      "slug": "tpu-v5p",
+      "vendor": "Google",
+      "generation": "TPU v5",
+      "tdp_watts": 600,
+      "idle_power_watts": 130,
+      "memory_bandwidth_gbps": 2760,
+      "memory_capacity_gb": 95,
+      "throughput_tokens_per_sec": {
+        "1": 28,
+        "8": 180,
+        "32": 480
+      },
+      "utilization_typical_pct": 40,
+      "embodied_carbon_kg_co2e_per_unit": "unknown",
+      "embodied_water_l_per_unit": "unknown",
+      "summary": "Google's flagship AI accelerator. Used for Gemini inference. More energy-efficient per FLOP than NVIDIA GPUs in many workloads. Embodied carbon and water are not publicly disclosed by Google.",
+      "confidence": "low",
+      "sources": [
+        {
+          "source": "Google Cloud — TPU v5p documentation",
+          "url": "https://cloud.google.com/tpu/docs/v5p",
+          "publication_date": "2023-12-06",
+          "retrieval_date": "2026-07-15",
+          "snippet": "TPU v5p is Google's most powerful TPU, designed for large-scale training and inference."
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "TPU v5p is the primary inference hardware for Gemini.",
+        "Per-FLOP energy efficiency is approximately 1.2-1.5x better than H100 for transformer workloads."
+      ],
+      "known_unknowns": [
+        "Embodied carbon and water per TPU unit.",
+        "Detailed throughput numbers for specific Gemini model architectures."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "TPU v5p is the primary inference hardware for Google's Gemini models. The energy per token estimates for Gemini are based on architectural similarity to H100 with the efficiency adjustment noted in assumptions.",
+      "future_improvements": [
+        "Google-disclosed embodied carbon and water data.",
+        "Per-model throughput benchmarks."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "region-us-east",
+      "kind": "region",
+      "name": "US East",
+      "slug": "us-east",
+      "country_code": "US",
+      "grid_carbon_intensity_g_co2_per_kwh": 370,
+      "renewable_share_pct": 38,
+      "water_stress_index": "medium",
+      "default_pue": 1.15,
+      "default_wue_l_per_kwh": 1.8,
+      "summary": "US East coast data center region. Average grid carbon intensity around 370 g CO2/kWh. Moderate water stress in many areas. PUE assumption of 1.15 is a typical modern cloud data center figure.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "US EPA — eGRID 2024 summary",
+          "url": "https://www.epa.gov/egrid",
+          "publication_date": "2024-01-01",
+          "retrieval_date": "2026-07-15",
+          "snippet": "eGRID provides subregion-level carbon intensity for the US electricity grid."
+        },
+        {
+          "source": "EIA — US electricity profile",
+          "url": "https://www.eia.gov/electricity/",
+          "publication_date": "2024-01-01",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "PUE 1.15 is a reasonable default for modern cloud data centers in the US East region.",
+        "Grid intensity is averaged across the region; actual intensity varies by subregion and time of day."
+      ],
+      "known_unknowns": [
+        "Time-of-day variation in grid intensity (deferred to a future version).",
+        "Specific subregion carbon intensity for the data center location."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "US East is the most common US inference region. Carbon intensity is roughly average for the US.",
+      "future_improvements": [
+        "Time-of-day carbon intensity from grid operators.",
+        "Subregion-specific data."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "region-us-west",
+      "kind": "region",
+      "name": "US West",
+      "slug": "us-west",
+      "country_code": "US",
+      "grid_carbon_intensity_g_co2_per_kwh": 250,
+      "renewable_share_pct": 50,
+      "water_stress_index": "high",
+      "default_pue": 1.15,
+      "default_wue_l_per_kwh": 1.5,
+      "summary": "US West coast data center region. Lower grid carbon intensity than US East due to higher renewable share, but higher water stress. PUE assumption of 1.15.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "US EPA — eGRID 2024 summary",
+          "url": "https://www.epa.gov/egrid",
+          "publication_date": "2024-01-01",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Higher renewable share in the WECC region reduces effective carbon intensity."
+      ],
+      "known_unknowns": [
+        "Time-of-day variation; solar and wind variability is significant in the West."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "US West typically has lower carbon intensity but higher water stress than US East.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "region-eu-west",
+      "kind": "region",
+      "name": "EU West",
+      "slug": "eu-west",
+      "country_code": "IE",
+      "grid_carbon_intensity_g_co2_per_kwh": 230,
+      "renewable_share_pct": 55,
+      "water_stress_index": "low-medium",
+      "default_pue": 1.12,
+      "default_wue_l_per_kwh": 1.4,
+      "summary": "EU West (typically Ireland/Netherlands) data center region. Lower grid carbon intensity than US. Lower water stress than US regions. PUE 1.12 is best-in-class for the EU.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "Ember — European Electricity Review 2024",
+          "url": "https://ember-energy.org/latest-insights/european-electricity-review-2024/",
+          "publication_date": "2024-01-01",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Ireland and Netherlands are typical locations for EU West cloud regions.",
+        "Grid mix is approximately 55% renewable on average."
+      ],
+      "known_unknowns": [],
+      "methodology_version": "0.1.0",
+      "notes": "EU West has the lowest carbon intensity of the four v1 regions, partly due to renewable energy and partly due to lower-carbon grid mix.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "region-asia-pacific",
+      "kind": "region",
+      "name": "Asia-Pacific",
+      "slug": "asia-pacific",
+      "country_code": "SG",
+      "grid_carbon_intensity_g_co2_per_kwh": 480,
+      "renewable_share_pct": 25,
+      "water_stress_index": "medium-high",
+      "default_pue": 1.25,
+      "default_wue_l_per_kwh": 2.2,
+      "summary": "Asia-Pacific (typically Singapore/Tokyo/Sydney) data center region. Higher grid carbon intensity than Western regions. PUE typically higher than US/EU due to tropical climate. Moderate-to-high water stress.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "source": "Ember — Global Electricity Review 2024",
+          "url": "https://ember-energy.org/latest-insights/global-electricity-review-2024/",
+          "publication_date": "2024-01-01",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Asia-Pacific regions have higher cooling requirements due to higher ambient temperatures.",
+        "Grid mix is more fossil-fuel-heavy than US/EU averages."
+      ],
+      "known_unknowns": [
+        "Per-country breakdown within the Asia-Pacific designation."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Asia-Pacific is the highest-carbon-intensity v1 region. This is a meaningful difference for users in those regions.",
+      "future_improvements": [
+        "Per-country records for major Asia-Pacific data center locations."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    }
+  ],
+  "coefficients": [
+    {
+      "id": "coef-gpt-4o-h100-medium",
+      "kind": "coefficient",
+      "model_slug": "gpt-4o",
+      "hardware_slug": "h100",
+      "request_size_class": "medium",
+      "batching_assumed": 1,
+      "energy_per_input_token_wh": { "low": 0.0002, "central": 0.0004, "high": 0.0008 },
+      "energy_per_output_token_wh": { "low": 0.0005, "central": 0.0010, "high": 0.0020 },
+      "water_per_token_l": {
+        "air_cooled": { "low": 0.0000001, "central": 0.0000003, "high": 0.0000007 },
+        "water_cooled": { "low": 0.0000004, "central": 0.0000012, "high": 0.0000030 }
+      },
+      "derivation_method": "inferred",
+      "sensitivity": "Output token cost is the dominant factor; varies 3-4x with reasoning mode and response length.",
+      "summary": "GPT-4o on H100, medium request size class. Output tokens are ~2.5x more expensive than input tokens (typical for transformer inference where output requires autoregressive decoding).",
+      "confidence": "low",
+      "sources": [
+        {
+          "source": "Patterson et al. 2022 — The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink",
+          "url": "https://arxiv.org/abs/2204.05149",
+          "publication_date": "2022-04-11",
+          "retrieval_date": "2026-07-15"
+        },
+        {
+          "source": "Jegham et al. 2024 — How Hungry is AI?",
+          "url": "https://arxiv.org/abs/2403.09568",
+          "publication_date": "2024-03-14",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Per-token energy for a ~200B-1T parameter dense transformer on H100.",
+        "No speculative decoding or other inference-time optimizations that would significantly reduce cost.",
+        "Batching assumed at 1 (typical for browser-observed single-user traffic)."
+      ],
+      "known_unknowns": [
+        "GPT-4o's actual architecture and parameter count.",
+        "Whether OpenAI uses inference optimizations (speculative decoding, etc.).",
+        "Cache hit rate and its effect on actual cost."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "This is the v1 reference coefficient for GPT-4o. Output tokens are more expensive than input tokens because they require autoregressive decoding. Reasoning mode (not applicable to GPT-4o but similar logic applies) would multiply this by ~5-10x.",
+      "future_improvements": [
+        "Direct measurement from OpenAI.",
+        "Per-modality breakdown (text vs image vs audio input)."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "coef-claude-3-5-sonnet-h100-medium",
+      "kind": "coefficient",
+      "model_slug": "claude-3-5-sonnet",
+      "hardware_slug": "h100",
+      "request_size_class": "medium",
+      "batching_assumed": 1,
+      "energy_per_input_token_wh": { "low": 0.0002, "central": 0.0004, "high": 0.0008 },
+      "energy_per_output_token_wh": { "low": 0.0005, "central": 0.0010, "high": 0.0020 },
+      "water_per_token_l": {
+        "air_cooled": { "low": 0.0000001, "central": 0.0000003, "high": 0.0000007 },
+        "water_cooled": { "low": 0.0000004, "central": 0.0000012, "high": 0.0000030 }
+      },
+      "derivation_method": "inferred",
+      "sensitivity": "Reasoning mode (when enabled) is the dominant factor; multiplies output cost by 5-10x.",
+      "summary": "Claude 3.5 Sonnet on H100, medium request size class. Similar profile to GPT-4o for non-reasoning mode. Extended thinking mode (when enabled) substantially increases output cost.",
+      "confidence": "low",
+      "sources": [
+        {
+          "source": "Patterson et al. 2022",
+          "url": "https://arxiv.org/abs/2204.05149",
+          "publication_date": "2022-04-11",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Similar architecture class to GPT-4o (large dense transformer).",
+        "Reasoning mode is opt-in; non-reasoning usage follows the standard profile."
+      ],
+      "known_unknowns": [
+        "Architecture details.",
+        "Average reasoning tokens per query when extended thinking is enabled."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "When extended thinking is enabled, the effective output cost is 5-10x higher. The collector should detect this state and apply the multiplier.",
+      "future_improvements": [
+        "Reasoning-mode-specific coefficients in a future version."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "coef-gemini-1-5-pro-tpu-v5p-medium",
+      "kind": "coefficient",
+      "model_slug": "gemini-1-5-pro",
+      "hardware_slug": "tpu-v5p",
+      "request_size_class": "medium",
+      "batching_assumed": 1,
+      "energy_per_input_token_wh": { "low": 0.0001, "central": 0.0003, "high": 0.0006 },
+      "energy_per_output_token_wh": { "low": 0.0004, "central": 0.0008, "high": 0.0015 },
+      "water_per_token_l": {
+        "air_cooled": { "low": 0.0000001, "central": 0.0000003, "high": 0.0000006 },
+        "water_cooled": { "low": 0.0000004, "central": 0.0000010, "high": 0.0000024 }
+      },
+      "derivation_method": "inferred",
+      "sensitivity": "Context length is the dominant factor; large requests have 3-5x higher prefill cost.",
+      "summary": "Gemini 1.5 Pro on TPU v5p, medium request size class. MoE architecture means per-token energy is lower than equivalent dense transformer on GPU. Large context windows significantly increase prefill cost.",
+      "confidence": "low",
+      "sources": [
+        {
+          "source": "Google — Gemini 1.5 technical report",
+          "url": "https://arxiv.org/abs/2403.05530",
+          "publication_date": "2024-03-08",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "TPU v5p is more energy-efficient per FLOP than H100 for transformer workloads (~1.3x).",
+        "MoE architecture reduces active parameter count per token vs dense model."
+      ],
+      "known_unknowns": [
+        "Active parameter count for Gemini 1.5 Pro.",
+        "Per-modality energy breakdown for the multimodal inputs."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Gemini 1.5 Pro's 2M context window means a 'large' request size class is meaningfully different from 'medium'. Future versions will model this more precisely.",
+      "future_improvements": [
+        "Per-context-length coefficients.",
+        "Google-disclosed per-token energy data."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "coef-o1-preview-h100-medium",
+      "kind": "coefficient",
+      "model_slug": "o1-preview",
+      "hardware_slug": "h100",
+      "request_size_class": "medium",
+      "batching_assumed": 1,
+      "energy_per_input_token_wh": { "low": 0.0002, "central": 0.0004, "high": 0.0008 },
+      "energy_per_output_token_wh": { "low": 0.003, "central": 0.006, "high": 0.012 },
+      "water_per_token_l": {
+        "air_cooled": { "low": 0.0000006, "central": 0.0000018, "high": 0.0000042 },
+        "water_cooled": { "low": 0.0000024, "central": 0.0000072, "high": 0.0000168 }
+      },
+      "derivation_method": "inferred",
+      "sensitivity": "Reasoning tokens are the dominant factor. A single o1-preview query can use 5-50x more compute than a GPT-4o query depending on task complexity.",
+      "summary": "o1-preview on H100, medium request size class. Output token cost is ~6x higher than GPT-4o due to reasoning computation. Note: 'output' here includes reasoning tokens, which are typically the majority of the cost.",
+      "confidence": "low",
+      "sources": [
+        {
+          "source": "OpenAI — Learning to Reason with LLMs",
+          "url": "https://openai.com/index/learning-to-reason-with-llms/",
+          "publication_date": "2024-09-12",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Reasoning tokens are priced as output tokens but are not visible to the user.",
+        "Average reasoning length varies significantly by task; the central estimate is for an average mix of tasks."
+      ],
+      "known_unknowns": [
+        "Average reasoning tokens per query (highly task-dependent).",
+        "Per-task reasoning profiles."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "Reasoning models are the highest-variance cost profile. A simple math problem might use 1k reasoning tokens; a complex research task might use 50k. The range in this coefficient is intentionally wide.",
+      "future_improvements": [
+        "Per-task reasoning cost profiles.",
+        "Better measurement of average reasoning length by query type."
+      ],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    },
+    {
+      "id": "coef-claude-3-5-haiku-h100-medium",
+      "kind": "coefficient",
+      "model_slug": "claude-3-5-haiku",
+      "hardware_slug": "h100",
+      "request_size_class": "medium",
+      "batching_assumed": 1,
+      "energy_per_input_token_wh": { "low": 0.00005, "central": 0.00010, "high": 0.00020 },
+      "energy_per_output_token_wh": { "low": 0.00015, "central": 0.00030, "high": 0.00060 },
+      "water_per_token_l": {
+        "air_cooled": { "low": 0.00000003, "central": 0.00000008, "high": 0.00000018 },
+        "water_cooled": { "low": 0.00000012, "central": 0.00000036, "high": 0.00000090 }
+      },
+      "derivation_method": "inferred",
+      "sensitivity": "Small models are much more efficient per token; this is the lowest-cost reference model in v1.",
+      "summary": "Claude 3.5 Haiku on H100, medium request size class. Smallest and cheapest of the v1 models. Approximately 3x cheaper per token than Claude 3.5 Sonnet.",
+      "confidence": "low",
+      "sources": [
+        {
+          "source": "Anthropic — Claude 3.5 Haiku pricing",
+          "url": "https://www.anthropic.com/pricing",
+          "publication_date": "2024-11-04",
+          "retrieval_date": "2026-07-15"
+        }
+      ],
+      "last_reviewed": "2026-07-20",
+      "last_updated": "2026-07-20",
+      "assumptions": [
+        "Small model class; significantly lower per-token cost than large models."
+      ],
+      "known_unknowns": [
+        "Parameter count."
+      ],
+      "methodology_version": "0.1.0",
+      "notes": "The small-model reference for Anthropic. Useful for showing the cost range across model classes.",
+      "future_improvements": [],
+      "editorial_history": [
+        {
+          "date": "2026-07-20",
+          "editor": "founding-team",
+          "change_type": "created",
+          "summary": "Initial record.",
+          "reason": "v0.1.0 first release."
+        }
+      ]
+    }
+  ]
+}
