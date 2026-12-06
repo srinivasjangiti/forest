@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-time="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forest — A Quiet Browser Companion for AI</title>
+  <meta
+    name="description"
+    content="Forest is a browser companion that quietly helps you understand the hidden side of AI."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top">Forest</a>
+    <div class="time-switcher" role="group" aria-label="Time of day atmosphere">
+      <button type="button" data-time-btn="dawn">Dawn</button>
+      <button type="button" data-time-btn="day">Day</button>
+      <button type="button" data-time-btn="dusk">Dusk</button>
+      <button type="button" data-time-btn="night" aria-pressed="true">Night</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero & Live Forest Window -->
+    <section class="hero">
+      <p class="eyebrow">Open Source · Chrome Extension · Research</p>
+      <h1>A quiet window onto the hidden side of AI.</h1>
+      <p class="lead">
+        Forest is a browser companion that lives in the corner of AI chat sites.
+        When a response arrives, it reveals a single line of plain language about
+        what just happened — the environmental cost, in v1. It does not score you.
+        It does not judge you. It simply makes the invisible visible.
+      </p>
+
+      <div class="hero-actions">
+        <a
+          class="btn-primary"
+          href="https://github.com/srinivasjangiti/forest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Repository on GitHub
+        </a>
+        <a class="btn-secondary" href="#repository">Explore the Architecture</a>
+      </div>
+
+      <!-- Living Forest Window -->
+      <figure class="forest-window" aria-label="Interactive preview of the Forest companion">
+        <div class="scene">
+          <div class="celestial"></div>
+          <div class="drifters" aria-hidden="true">
+            <span class="mote m1"></span>
+            <span class="mote m2"></span>
+            <span class="mote m3"></span>
+            <span class="mote m4"></span>
+            <span class="mote m5"></span>
+          </div>
+
+          <svg
+            class="trees"
+            viewBox="0 0 800 260"
+            preserveAspectRatio="xMidYMax slice"
+            aria-hidden="true"
+          >
+            <!-- Background ridges & silhouettes -->
+            <path
+              class="tree-bg"
+              d="M0,260 L0,175 Q110,130 220,168 T460,155 T690,172 L800,150 L800,260 Z"
+            />
+            <!-- Midground organic canopy -->
+            <path
+              class="tree-mg"
+              d="M0,260 L0,198 Q70,158 135,192 Q200,145 275,190 Q350,155 420,195 Q510,148 590,192 Q675,160 745,188 L800,175 L800,260 Z"
+            />
+            <!-- Foreground silhouettes -->
+            <path
+              class="tree-fg"
+              d="M0,260 L0,218 Q48,182 95,222 Q155,176 210,224 Q285,192 340,226 Q415,185 480,224 Q555,175 625,222 Q700,190 760,220 L800,210 L800,260 Z"
+            />
+            <rect class="ground" x="0" y="236" width="800" height="24" />
+          </svg>
+
+          <div class="companion-whisper">
+            <p id="whisper-text" class="whisper-line">
+              This response used roughly as much energy as keeping a small LED bulb lit for a few minutes.
+            </p>
+            <button type="button" id="whisper-next" class="whisper-btn">
+              Witness another moment
+            </button>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="section" id="philosophy">
+      <h2>The Philosophy</h2>
+      <p class="section-intro">
+        The brand is the philosophy. The product is the extension. Every visual
+        and engineering choice passes through the Forest Manifesto.
+      </p>
+
+      <div class="principles-grid">
+        <article class="card">
+          <h3>We Build a Place, Not a Product</h3>
+          <p>
+            People don't open Forest; they visit it. A place is measured in
+            atmosphere, not clicks. Forest never optimizes for engagement or retention.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Witness, Never Judge</h3>
+          <p>
+            No scores, no streaks, no red dots, no guilt. The forest never becomes
+            sick or loses leaves because you asked more questions.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Humility Over Authority</h3>
+          <p>
+            Never fake precision. Forest shows confidence tiers, uncertainty, and
+            where sources disagree — because a humble answer is the only trustworthy one.
+          </p>
+        </article>
+        <article class="card">
+          <h3>The Right to Be Ignored</h3>
+          <p>
+            Forest speaks rarely — one line of plain language, then silence. If you
+            ignore it for a week, the forest continues patiently without complaint.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Repository Structure -->
+    <section class="section" id="repository">
+      <h2>Inside the Repository</h2>
+      <p class="section-intro">
+        Research and software evolve independently so a new research dataset improves
+        every estimate without requiring a code release.
+      </p>
+
+      <div class="repo-pillars">
+        <div class="pillar">
+          <div class="pillar-header">
+            <span class="pillar-path">docs/</span>
+            <span class="pillar-tag">Constitution &amp; Specs</span>
+          </div>
+          <p>
+            Seven foundational documents: <code>MANIFESTO.md</code>,
+            <code>DESIGN-LANGUAGE.md</code>, <code>MOTION-LANGUAGE.md</code>,
+            <code>PRODUCT.md</code>, <code>COMPANION-DESIGN.md</code>,
+            <code>RESEARCH-METHODOLOGY.md</code>, and <code>ARCHITECTURE.md</code>.
+          </p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <span class="pillar-path">research/</span>
+            <span class="pillar-tag">Open Database · v0.1.0</span>
+          </div>
+          <p>
+            Versioned JSON datasets and schemas (<code>v0.1.0.json</code>,
+            <code>v0.1.0.schema.json</code>) documenting AI energy and environmental
+            methodology with full public citations.
+          </p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <span class="pillar-path">extension/</span>
+            <span class="pillar-tag">Chrome Extension · Manifest V3</span>
+          </div>
+          <p>
+            TypeScript + Vite extension featuring a Shadow-DOM-isolated companion,
+            wind/breath/drift/sway motion engine, dawn/day/dusk/night palettes, and
+            Vitest + Playwright test suites.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Rules -->
+    <section class="section" id="principles">
+      <h2>Binding Engineering Rules</h2>
+      <ul class="rules-list">
+        <li><strong>One forest, never multiple widgets.</strong> No dashboards, no sidebars, no notifications.</li>
+        <li><strong>Local-first by default.</strong> Zero telemetry, zero analytics, no phoning home during normal use.</li>
+        <li><strong>Transparency over secrecy.</strong> Public research, public methodology, open-source code.</li>
+        <li><strong>Nothing temporary.</strong> Production motion, theme, and isolation systems from Milestone 1 onward.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Credits & Social Media Footer -->
+  <footer class="site-footer" id="credits">
+    <div class="container footer-inner">
+      <div class="credits-block">
+        <h2>Credits</h2>
+        <p class="creator-name">Created by <strong>Srinivas Jangiti</strong></p>
+        <p class="creator-bio">
+          AI Researcher &amp; Software Builder — exploring LLMs, intelligent software
+          systems, and calm, human-centered technology.
+        </p>
+        <p class="license-note">
+          Openly licensed: Code under <strong>MIT</strong> · Research data &amp;
+          documentation under <strong>CC-BY-SA 4.0</strong>.
+        </p>
+      </div>
+
+      <div class="socials-block">
+        <h2>Connect &amp; Socials</h2>
+        <ul class="social-links">
+          <li>
+            <a
+              href="https://github.com/srinivasjangiti"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-label">GitHub</span>
+              <span class="social-handle">@srinivasjangiti</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/srinivasajan/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-label">LinkedIn</span>
+              <span class="social-handle">in/srinivasajan</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://x.com/sriwanders"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-label">X</span>
+              <span class="social-handle">@sriwanders</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://substack.com/@sriwanders"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-label">Substack</span>
+              <span class="social-handle">@srinivaswanders</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@sriwanders"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-label">Medium</span>
+              <span class="social-handle">@sriwanders</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.youtube.com/@srinivasjan"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-label">YouTube</span>
+              <span class="social-handle">@srinivasjan</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://leetcode.com/u/srinivasaj/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="social-label">LeetCode</span>
+              <span class="social-handle">u/srinivasaj</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:srinivasajan.work@gmail.com">
+              <span class="social-label">Email</span>
+              <span class="social-handle">srinivasajan.work@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+918767505121">
+              <span class="social-label">Mobile</span>
+              <span class="social-handle">+91 8767505121</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
